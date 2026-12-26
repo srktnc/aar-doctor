@@ -6,6 +6,28 @@
 
 Find duplicate classes across Android libraries and trace each one to its archive.
 
+## Package installation
+
+For a Java 17+ project, use the author-hosted Maven repository with Gradle Kotlin DSL.
+
+```kotlin
+repositories {
+    maven {
+        url = uri("https://srktnc.github.io/homebrew-packages/maven/")
+        content { includeGroup("io.github.srktnc") }
+    }
+}
+dependencies { implementation("io.github.srktnc:aar-doctor:0.1.0") }
+```
+
+With [Homebrew](https://github.com/srktnc/homebrew-packages#homebrew), review the [formula](https://github.com/srktnc/homebrew-packages/blob/main/Formula/aar-doctor.rb) before trusting it.
+
+```sh
+brew tap srktnc/packages
+brew trust --formula srktnc/packages/aar-doctor
+brew install srktnc/packages/aar-doctor
+```
+
 ## Quick start
 
 Download `aar-doctor.jar` from the release and run with Java 17 or later.
